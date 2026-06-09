@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Laporan Tunggakan SPP | PAUD Mandiri</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafb;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        #code-modal.hidden {
+            display: none;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#b3c9e3",
+                    "surface-container-low": "#f2f4f5",
+                    "on-tertiary-container": "#ff8474",
+                    "outline": "#74777d",
+                    "on-primary-fixed": "#051d31",
+                    "secondary-fixed-dim": "#4fdcbc",
+                    "primary-fixed": "#cfe5ff",
+                    "on-primary-container": "#95aac3",
+                    "surface-container-high": "#e6e8e9",
+                    "secondary-container": "#6df6d4",
+                    "on-background": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#005142",
+                    "inverse-surface": "#2e3132",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-dim": "#d8dadb",
+                    "inverse-on-surface": "#eff1f2",
+                    "outline-variant": "#c3c6cd",
+                    "surface-container": "#eceeef",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f8fafb",
+                    "secondary": "#006b58",
+                    "on-primary-fixed-variant": "#34495e",
+                    "on-surface": "#191c1d",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#2a3f54",
+                    "on-surface-variant": "#43474c",
+                    "tertiary-fixed": "#ffdad5",
+                    "secondary-fixed": "#70f9d7",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#810002",
+                    "on-tertiary-fixed": "#410000",
+                    "on-secondary-fixed": "#002019",
+                    "surface-tint": "#4b6077",
+                    "primary": "#13293d",
+                    "on-tertiary-fixed-variant": "#910807",
+                    "on-secondary-container": "#00705c",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e1e3e4",
+                    "background": "#f8fafb",
+                    "surface": "#f8fafb",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb4a9",
+                    "tertiary": "#580001",
+                    "inverse-primary": "#b3c9e3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container_max_width": "1440px",
+                    "stack_lg": "2rem",
+                    "stack_sm": "0.5rem",
+                    "sidebar_width": "240px",
+                    "stack_md": "1rem",
+                    "gutter": "1.5rem",
+                    "card_padding": "1.25rem"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "mono-label": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "mono-label": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[240px] bg-primary dark:bg-on-primary-fixed shadow-sm flex flex-col z-50">
+<div class="px-6 py-8">
+<h1 class="font-headline-sm text-headline-sm font-bold text-surface-lowest">PAUD Mandiri</h1>
+<p class="text-on-primary-container font-label-bold text-[10px] tracking-widest uppercase mt-1">Sistem SPP</p>
+</div>
+<nav class="flex-1 space-y-1 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-surface-container-highest hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-surface-container-highest hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-md text-body-md">Siswa</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-surface-container-highest hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-body-md text-body-md">Kelas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-surface-container-highest hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-body-md text-body-md">Pembayaran</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container border-l-4 border-secondary-container" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-body-md text-body-md">Laporan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-surface-container-highest hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Pengaturan</span>
+</a>
+</nav>
+<div class="p-4 mt-auto border-t border-on-primary-fixed-variant">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-sm" data-icon="person">person</span>
+</div>
+<div>
+<p class="text-white text-xs font-bold">Admin Utama</p>
+<p class="text-on-primary-container text-[10px]">Administrator</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-[240px] w-[calc(100%-240px)] min-h-screen">
+<!-- Top Bar -->
+<header class="flex justify-between items-center h-16 px-gutter bg-surface-lowest dark:bg-surface-dim border-b border-outline-variant z-40 sticky top-0">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">Sistem SPP PAUD</h2>
+<span class="text-outline text-sm">/</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant">T.A. 2023/2024</span>
+</div>
+<div class="flex items-center gap-6">
+<button class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-low text-primary-container border border-outline-variant rounded-lg hover:bg-surface-container-high transition-colors font-label-bold text-[11px]" id="view-code-btn">
+<span class="material-symbols-outlined text-[18px]" data-icon="code">code</span>
+            View Code
+        </button>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-primary transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:text-primary transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<img alt="Admin Profile" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a school administrator in a clean office setting, featuring soft natural lighting and a minimalist background that emphasizes reliability and professionalism. The lighting is balanced, creating a high-contrast yet welcoming corporate aesthetic consistent with institutional dashboard design." src="https://lh3.googleusercontent.com/aida/AP1WRLvJpHrFt9P6A9e34ya3d1qMETnNzj2oIy-HL2bo2OM2zGxjJWk_LTfKoSlZgwcqO8nxudQXalvSm1vZwFOxAb8LSkENXIrs0AcV3r9T72qPZTqb2ZYsiLgUlUYLkQgkG7UTvOObeprDcgYzO8-42-n2exLoyO1WIJzZvn78tLOKLb8IjLYw3h1d20uE7rD7XPKoHsUK6_bcRN3beLGRZQpAG6TfFUr5gK5wyfhGWKlRDrOyCbU9_IaNr2Fa"/>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-gutter max-w-container_max_width mx-auto space-y-6">
+<!-- Page Header Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Detail Laporan Tunggakan Siswa</h1>
+<p class="text-on-surface-variant font-body-md mt-1">Data siswa yang memiliki kewajiban SPP yang belum diselesaikan.</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-lowest border border-outline-variant text-primary font-label-bold text-label-bold rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="picture_as_pdf">picture_as_pdf</span>
+                        PDF
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-secondary text-white font-label-bold text-label-bold rounded-lg hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm" data-icon="table_chart">table_chart</span>
+                        Export Excel
+                    </button>
+</div>
+</div>
+<!-- Filter Section Card -->
+<div class="bg-surface-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="filter_list">filter_list</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Filter Laporan</h3>
+</div>
+<button class="text-primary font-label-bold text-label-bold hover:underline">Reset Filter</button>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="space-y-2">
+<label class="font-label-bold text-label-bold text-on-surface-variant block">Pilih Kelas</label>
+<select class="w-full rounded-lg border-outline-variant focus:border-secondary focus:ring-secondary text-body-md">
+<option>Semua Kelas</option>
+<option>TK-A</option>
+<option>TK-B</option>
+<option>Playgroup</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-bold text-label-bold text-on-surface-variant block">Rentang Bulan</label>
+<div class="flex items-center gap-2">
+<input class="w-full rounded-lg border-outline-variant focus:border-secondary focus:ring-secondary text-body-md" type="month"/>
+<span class="text-outline">-</span>
+<input class="w-full rounded-lg border-outline-variant focus:border-secondary focus:ring-secondary text-body-md" type="month"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-bold text-label-bold text-on-surface-variant block">Status Tunggakan</label>
+<select class="w-full rounded-lg border-outline-variant focus:border-secondary focus:ring-secondary text-body-md">
+<option>Semua Status</option>
+<option>1 Bulan</option>
+<option>2 Bulan</option>
+<option>&gt; 3 Bulan</option>
+</select>
+</div>
+<div class="flex items-end">
+<button class="w-full bg-primary text-white font-label-bold text-label-bold py-2.5 rounded-lg hover:opacity-90 transition-opacity">
+                                Terapkan Filter
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Summary Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white border border-outline-variant rounded-xl p-6 shadow-sm flex items-center gap-5">
+<div class="w-14 h-14 bg-error-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-3xl" data-icon="person_off">person_off</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Siswa Menunggak</p>
+<h4 class="font-headline-lg text-headline-lg text-primary mt-1">24 <span class="text-sm font-normal text-outline">Siswa</span></h4>
+</div>
+</div>
+<div class="bg-white border border-outline-variant rounded-xl p-6 shadow-sm flex items-center gap-5 md:col-span-2">
+<div class="w-14 h-14 bg-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div class="flex-1">
+<p class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Total Tagihan Tertunggak</p>
+<div class="flex items-baseline gap-2 mt-1">
+<h4 class="font-headline-lg text-headline-lg text-primary">Rp 12.450.000</h4>
+<span class="text-secondary font-label-bold text-xs">+12% dari bln lalu</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Table Card -->
+<div class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant">NO</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant">NIS</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant">NAMA SISWA</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant">KELAS</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant">WALI MURID</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant">DURASI</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant text-right">TOTAL TAGIHAN</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant text-center">AKSI</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-4 font-body-md text-primary">1</td>
+<td class="px-6 py-4 font-mono-label text-mono-label text-primary">20230042</td>
+<td class="px-6 py-4">
+<div class="font-label-bold text-primary">Ahmad Zaki</div>
+<div class="text-[11px] text-outline">Reguler</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">TK-A</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">Bpk. Budiman</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-error-container text-error">
+                                        4 Bulan
+                                    </span>
+</td>
+<td class="px-6 py-4 font-label-bold text-primary text-right">Rp 1.400.000</td>
+<td class="px-6 py-4 text-center">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-secondary text-white text-[11px] font-bold rounded-lg hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[14px]" data-icon="chat">chat</span>
+                                        Hubungi
+                                    </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-4 font-body-md text-primary">2</td>
+<td class="px-6 py-4 font-mono-label text-mono-label text-primary">20230115</td>
+<td class="px-6 py-4">
+<div class="font-label-bold text-primary">Siti Aminah</div>
+<div class="text-[11px] text-outline">Beasiswa Parsial</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">TK-B</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">Ibu Kartini</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-tertiary-fixed text-on-tertiary-fixed-variant">
+                                        2 Bulan
+                                    </span>
+</td>
+<td class="px-6 py-4 font-label-bold text-primary text-right">Rp 700.000</td>
+<td class="px-6 py-4 text-center">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-secondary text-white text-[11px] font-bold rounded-lg hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[14px]" data-icon="chat">chat</span>
+                                        Hubungi
+                                    </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-4 font-body-md text-primary">3</td>
+<td class="px-6 py-4 font-mono-label text-mono-label text-primary">20230089</td>
+<td class="px-6 py-4">
+<div class="font-label-bold text-primary">Fandi Ahmad</div>
+<div class="text-[11px] text-outline">Reguler</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">Playgroup</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">Bpk. Slamet</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary-container text-on-secondary-container">
+                                        1 Bulan
+                                    </span>
+</td>
+<td class="px-6 py-4 font-label-bold text-primary text-right">Rp 350.000</td>
+<td class="px-6 py-4 text-center">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-secondary text-white text-[11px] font-bold rounded-lg hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[14px]" data-icon="chat">chat</span>
+                                        Hubungi
+                                    </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-4 font-body-md text-primary">4</td>
+<td class="px-6 py-4 font-mono-label text-mono-label text-primary">20230021</td>
+<td class="px-6 py-4">
+<div class="font-label-bold text-primary">Lutfi Hakim</div>
+<div class="text-[11px] text-outline">Reguler</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">TK-A</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">Ibu Maya</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-error-container text-error">
+                                        5 Bulan
+                                    </span>
+</td>
+<td class="px-6 py-4 font-label-bold text-primary text-right">Rp 1.750.000</td>
+<td class="px-6 py-4 text-center">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-secondary text-white text-[11px] font-bold rounded-lg hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[14px]" data-icon="chat">chat</span>
+                                        Hubungi
+                                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer -->
+<div class="px-6 py-4 border-t border-outline-variant bg-surface-container-low flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-body-sm text-on-surface-variant">Menampilkan 1 hingga 4 dari 24 entri</p>
+<div class="flex gap-2">
+<button class="px-3 py-1 border border-outline-variant rounded bg-white text-on-surface-variant hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">Sebelumnya</button>
+<button class="px-3 py-1 border border-primary bg-primary text-white rounded">1</button>
+<button class="px-3 py-1 border border-outline-variant rounded bg-white text-on-surface-variant hover:bg-surface-container transition-colors">2</button>
+<button class="px-3 py-1 border border-outline-variant rounded bg-white text-on-surface-variant hover:bg-surface-container transition-colors">3</button>
+<button class="px-3 py-1 border border-outline-variant rounded bg-white text-on-surface-variant hover:bg-surface-container transition-colors">Selanjutnya</button>
+</div>
+</div>
+</div>
+<!-- Detailed Summary Footer -->
+<div class="bg-primary text-white rounded-xl p-8 shadow-md">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-center md:text-left">
+<h5 class="text-secondary-fixed font-label-bold text-label-bold tracking-widest uppercase">Kesimpulan Laporan</h5>
+<p class="text-primary-fixed text-sm mt-2 max-w-md">Data di atas mencakup seluruh siswa yang belum melunasi kewajiban SPP hingga periode saat ini. Harap segera dilakukan tindak lanjut komunikasi dengan wali murid terkait.</p>
+</div>
+<div class="grid grid-cols-2 gap-12 text-center">
+<div>
+<p class="text-primary-fixed text-xs font-medium">Total Siswa</p>
+<p class="text-3xl font-bold mt-1">24</p>
+</div>
+<div>
+<p class="text-primary-fixed text-xs font-medium">Total Estimasi Dana</p>
+<p class="text-3xl font-bold mt-1 text-secondary-fixed">Rp 12,45 Jt</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="mt-auto py-8 text-center border-t border-outline-variant bg-surface-container-lowest">
+<p class="text-on-surface-variant text-xs">© 2024 PAUD Mandiri - Sistem Informasi Manajemen Keuangan. Seluruh Hak Cipta Dilindungi.</p>
+</footer>
+</main>
+<!-- Code Viewer Modal Overlay -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm hidden" id="code-modal">
+<div class="bg-white dark:bg-inverse-surface w-full max-w-4xl max-h-[85vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden m-4">
+<div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low dark:bg-surface-dim">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="code">code</span>
+<h3 class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed">Struktur Kode Halaman</h3>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-3 py-1.5 bg-secondary text-white rounded-lg hover:opacity-90 transition-opacity font-label-bold text-[11px]" id="copy-code-btn">
+<span class="material-symbols-outlined text-[16px]" data-icon="content_copy">content_copy</span>
+                    Salin Kode
+                </button>
+<button class="text-on-surface-variant hover:text-error transition-colors" id="close-modal-btn">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-auto bg-[#1e1e1e] p-6 custom-scrollbar">
+<pre class="text-[12px] font-mono leading-relaxed text-[#d4d4d4]"><code id="code-content"></code></pre>
+</div>
+<div class="px-6 py-3 bg-surface-container-low dark:bg-surface-dim border-t border-outline-variant flex justify-end">
+<p class="text-on-surface-variant text-[10px] font-mono-label uppercase tracking-wider">Format: HTML5 / Tailwind CSS 3.4</p>
+</div>
+</div>
+</div>
+<script>
+        // Code Viewer Logic
+        const viewCodeBtn = document.getElementById('view-code-btn');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const codeModal = document.getElementById('code-modal');
+        const codeContent = document.getElementById('code-content');
+        const copyCodeBtn = document.getElementById('copy-code-btn');
+
+        viewCodeBtn.addEventListener('click', () => {
+            // Get source but remove the modal itself from display for clean copy if needed, 
+            // though here we just want the source of the page
+            let source = document.documentElement.outerHTML;
+            // Basic formatting/escaping for preview
+            codeContent.innerText = source;
+            codeModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+
+        const closeModal = () => {
+            codeModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        };
+
+        closeModalBtn.addEventListener('click', closeModal);
+        codeModal.addEventListener('click', (e) => {
+            if (e.target === codeModal) closeModal();
+        });
+
+        copyCodeBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(codeContent.innerText).then(() => {
+                const originalText = copyCodeBtn.innerHTML;
+                copyCodeBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span> Tersalin!';
+                copyCodeBtn.classList.replace('bg-secondary', 'bg-green-600');
+                setTimeout(() => {
+                    copyCodeBtn.innerHTML = originalText;
+                    copyCodeBtn.classList.replace('bg-green-600', 'bg-secondary');
+                }, 2000);
+            });
+        });
+
+        // Simple micro-interaction for active row tracking
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                document.querySelectorAll('tbody tr').forEach(r => r.classList.remove('bg-surface-container-low'));
+                row.classList.add('bg-surface-container-low');
+            });
+        });
+
+        // Search highlight mock (if search was implemented)
+        const filterButton = document.querySelector('button.bg-primary');
+        if(filterButton) {
+            filterButton.addEventListener('click', function() {
+                const original = this.innerHTML;
+                this.innerHTML = '<span class="material-symbols-outlined animate-spin text-sm" data-icon="sync">sync</span> Memuat...';
+                setTimeout(() => {
+                    this.innerHTML = original;
+                }, 800);
+            });
+        }
+    </script>
+</body></html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - Sistem SPP PAUD Mandiri</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#191c1d",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-primary-fixed": "#051d31",
+                    "secondary-fixed": "#70f9d7",
+                    "on-background": "#191c1d",
+                    "on-tertiary-fixed-variant": "#910807",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#b3c9e3",
+                    "secondary-fixed-dim": "#4fdcbc",
+                    "surface-container": "#eceeef",
+                    "surface-tint": "#4b6077",
+                    "on-error-container": "#93000a",
+                    "on-surface-variant": "#43474c",
+                    "on-secondary-container": "#00705c",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "primary-container": "#2a3f54",
+                    "on-tertiary": "#ffffff",
+                    "background": "#f8fafb",
+                    "on-primary-fixed-variant": "#34495e",
+                    "outline-variant": "#c3c6cd",
+                    "tertiary-fixed": "#ffdad5",
+                    "on-secondary-fixed-variant": "#005142",
+                    "surface-bright": "#f8fafb",
+                    "on-primary-container": "#95aac3",
+                    "inverse-surface": "#2e3132",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#6df6d4",
+                    "primary": "#13293d",
+                    "secondary": "#006b58",
+                    "surface-container-high": "#e6e8e9",
+                    "tertiary-container": "#810002",
+                    "surface-variant": "#e1e3e4",
+                    "surface": "#f8fafb",
+                    "on-secondary-fixed": "#002019",
+                    "on-tertiary-container": "#ff8474",
+                    "surface-container-low": "#f2f4f5",
+                    "primary-fixed": "#cfe5ff",
+                    "tertiary": "#580001",
+                    "primary-fixed-dim": "#b3c9e3",
+                    "surface-dim": "#d8dadb",
+                    "on-primary": "#ffffff",
+                    "outline": "#74777d",
+                    "tertiary-fixed-dim": "#ffb4a9",
+                    "on-tertiary-fixed": "#410000",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#eff1f2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "1.5rem",
+                    "container_max_width": "1440px",
+                    "stack_lg": "2rem",
+                    "stack_sm": "0.5rem",
+                    "card_padding": "1.25rem",
+                    "sidebar_width": "240px",
+                    "stack_md": "1rem"
+            },
+            "fontFamily": {
+                    "mono-label": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "mono-label": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid #E2E8F0;
+        }
+        .pattern-bg {
+            background-color: #f8fafb;
+            background-image:  radial-gradient(#13293d 0.5px, transparent 0.5px), radial-gradient(#13293d 0.5px, #f8fafb 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0,10px 10px;
+            opacity: 0.05;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        pre[class*="language-"] {
+            margin: 0 !important;
+            border-radius: 0.5rem !important;
+            font-size: 13px !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex items-center justify-center font-body-md overflow-hidden">
+<!-- Background Layer -->
+<div class="fixed inset-0 z-0">
+<div class="absolute inset-0 pattern-bg"></div>
+<div class="absolute inset-0 bg-gradient-to-tr from-surface-container-low via-transparent to-surface-container-low"></div>
+<!-- Decorative Shapes for subtle school context -->
+<div class="absolute -top-20 -left-20 w-96 h-96 bg-primary opacity-[0.03] rounded-full blur-3xl"></div>
+<div class="absolute -bottom-20 -right-20 w-[500px] h-[500px] bg-secondary opacity-[0.03] rounded-full blur-3xl"></div>
+</div>
+<!-- View Code Button -->
+<button class="fixed bottom-6 right-6 z-50 bg-secondary text-on-secondary px-4 py-2 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2 font-label-bold text-label-bold" id="view-code-btn">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+    VIEW CODE
+</button>
+<!-- Code Overlay Modal -->
+<div class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4 bg-on-surface/40 backdrop-blur-sm transition-all duration-300" id="code-modal">
+<div class="bg-surface-container-lowest w-full max-w-4xl h-[80vh] rounded-xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in duration-300">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface">
+<h2 class="font-headline-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+                Structure Source
+            </h2>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors flex items-center gap-2 text-on-surface-variant font-label-md" id="copy-code-btn">
+<span class="material-symbols-outlined text-sm" data-icon="content_copy">content_copy</span>
+                    Copy
+                </button>
+<button class="p-2 hover:bg-error/10 hover:text-error rounded-lg transition-colors" id="close-modal-btn">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-auto bg-[#1d1f21] p-4">
+<pre class="language-html"><code id="code-content"></code></pre>
+</div>
+</div>
+</div>
+<!-- Login Container -->
+<main class="relative z-10 w-full max-w-[440px] px-gutter">
+<div class="glass-effect p-8 md:p-10 rounded-xl shadow-sm animate-in fade-in zoom-in duration-500">
+<!-- Branding Section -->
+<div class="flex flex-col items-center mb-stack_lg">
+<div class="w-16 h-16 bg-primary flex items-center justify-center rounded-xl mb-4 shadow-sm">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="school">school</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">PAUD Mandiri</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Sistem Informasi Pembayaran SPP</p>
+</div>
+<!-- Login Form -->
+<form class="space-y-5" onsubmit="return false;">
+<!-- Username -->
+<div class="space-y-1.5">
+<label class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider block" for="username">
+                        Username
+                    </label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="person">person</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary transition-all outline-none font-body-md" id="username" placeholder="Masukkan username anda" type="text"/>
+</div>
+</div>
+<!-- Password -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center">
+<label class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider block" for="password">
+                            Password
+                        </label>
+<a class="font-label-md text-label-md text-secondary hover:underline transition-all" href="#">Lupa Password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="lock">lock</span>
+<input class="w-full pl-10 pr-12 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary transition-all outline-none font-body-md" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary border-outline-variant rounded focus:ring-primary focus:ring-offset-0 cursor-pointer" id="remember" type="checkbox"/>
+<label class="ml-2 font-body-sm text-body-sm text-on-surface-variant cursor-pointer select-none" for="remember">
+                        Ingat saya di perangkat ini
+                    </label>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-primary hover:bg-on-primary-fixed text-white font-label-bold text-label-bold py-4 rounded-lg shadow-sm active:scale-95 transition-all flex items-center justify-center gap-2" type="submit">
+                    LOGIN KE DASHBOARD
+                    <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<!-- Footer Section -->
+<div class="mt-8 pt-6 border-t border-outline-variant/30 text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Kesulitan login? Hubungi <a class="text-primary font-semibold hover:underline" href="#">Admin Sekolah</a>
+</p>
+</div>
+</div>
+<!-- System Status/Info -->
+<div class="mt-6 flex justify-center gap-6">
+<div class="flex items-center gap-1.5 opacity-60">
+<span class="material-symbols-outlined text-[14px]" data-icon="verified_user">verified_user</span>
+<span class="font-label-md text-label-md">Secure Connection</span>
+</div>
+<div class="flex items-center gap-1.5 opacity-60">
+<span class="material-symbols-outlined text-[14px]" data-icon="update">update</span>
+<span class="font-label-md text-label-md">v2.4.0</span>
+</div>
+</div>
+</main>
+<!-- Visual Polish: Subtle Floating Elements -->
+<div class="hidden lg:block">
+<div class="absolute top-[15%] left-[10%] p-4 bg-white/40 border border-white/50 rounded-xl shadow-sm animate-bounce duration-[4000ms]">
+<span class="material-symbols-outlined text-primary text-3xl opacity-20" data-icon="auto_stories">auto_stories</span>
+</div>
+<div class="absolute bottom-[20%] left-[15%] p-4 bg-white/40 border border-white/50 rounded-xl shadow-sm animate-bounce duration-[5000ms]">
+<span class="material-symbols-outlined text-secondary text-3xl opacity-20" data-icon="draw">draw</span>
+</div>
+<div class="absolute top-[25%] right-[10%] p-4 bg-white/40 border border-white/50 rounded-xl shadow-sm animate-bounce duration-[4500ms]">
+<span class="material-symbols-outlined text-primary text-3xl opacity-20" data-icon="calculate">calculate</span>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+<script>
+        // Code Modal Logic
+        const codeModal = document.getElementById('code-modal');
+        const viewCodeBtn = document.getElementById('view-code-btn');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const copyCodeBtn = document.getElementById('copy-code-btn');
+        const codeContent = document.getElementById('code-content');
+
+        viewCodeBtn.addEventListener('click', () => {
+            // Get current HTML, clean up some parts for display if necessary
+            let htmlCode = document.documentElement.outerHTML;
+            // Basic escaping for HTML entities
+            codeContent.textContent = htmlCode;
+            Prism.highlightElement(codeContent);
+            codeModal.classList.remove('hidden');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            codeModal.classList.add('hidden');
+        });
+
+        codeModal.addEventListener('click', (e) => {
+            if (e.target === codeModal) codeModal.classList.add('hidden');
+        });
+
+        copyCodeBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(codeContent.textContent).then(() => {
+                const originalText = copyCodeBtn.innerHTML;
+                copyCodeBtn.innerHTML = `<span class="material-symbols-outlined text-sm">check</span> Copied!`;
+                setTimeout(() => {
+                    copyCodeBtn.innerHTML = originalText;
+                }, 2000);
+            });
+        });
+
+        // Micro-interaction for the login button
+        const loginBtn = document.querySelector('button[type="submit"]');
+        loginBtn.addEventListener('click', function() {
+            this.innerHTML = `
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                MEMVERIFIKASI...
+            `;
+            setTimeout(() => {
+                this.innerHTML = `LOGIN KE DASHBOARD <span class="material-symbols-outlined text-sm">arrow_forward</span>`;
+            }, 2000);
+        });
+
+        // Toggle Password visibility
+        const togglePass = document.querySelector('button[type="button"]');
+        const passInput = document.querySelector('#password');
+        togglePass.addEventListener('click', function() {
+            const isPass = passInput.getAttribute('type') === 'password';
+            passInput.setAttribute('type', isPass ? 'text' : 'password');
+            this.children[0].textContent = isPass ? 'visibility_off' : 'visibility';
+        });
+    </script>
+</body></html>

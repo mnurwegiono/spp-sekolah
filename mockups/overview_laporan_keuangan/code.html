@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Laporan Keuangan - PAUD Mandiri</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#b3c9e3",
+                    "surface-container-low": "#f2f4f5",
+                    "on-tertiary-container": "#ff8474",
+                    "outline": "#74777d",
+                    "on-primary-fixed": "#051d31",
+                    "secondary-fixed-dim": "#4fdcbc",
+                    "primary-fixed": "#cfe5ff",
+                    "on-primary-container": "#95aac3",
+                    "surface-container-high": "#e6e8e9",
+                    "secondary-container": "#6df6d4",
+                    "on-background": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#005142",
+                    "inverse-surface": "#2e3132",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-dim": "#d8dadb",
+                    "inverse-on-surface": "#eff1f2",
+                    "outline-variant": "#c3c6cd",
+                    "surface-container": "#eceeef",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f8fafb",
+                    "secondary": "#1abb9c",
+                    "on-primary-fixed-variant": "#34495e",
+                    "on-surface": "#191c1d",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#2a3f54",
+                    "on-surface-variant": "#43474c",
+                    "tertiary-fixed": "#ffdad5",
+                    "secondary-fixed": "#70f9d7",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#810002",
+                    "on-tertiary-fixed": "#410000",
+                    "on-secondary-fixed": "#002019",
+                    "surface-tint": "#4b6077",
+                    "primary": "#2a3f54",
+                    "on-tertiary-fixed-variant": "#910807",
+                    "on-secondary-container": "#00705c",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e1e3e4",
+                    "background": "#f8fafb",
+                    "surface": "#f8fafb",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb4a9",
+                    "tertiary": "#580001",
+                    "inverse-primary": "#b3c9e3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container_max_width": "1440px",
+                    "stack_lg": "2rem",
+                    "stack_sm": "0.5rem",
+                    "sidebar_width": "240px",
+                    "stack_md": "1rem",
+                    "gutter": "1.5rem",
+                    "card_padding": "1.25rem"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "mono-label": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "mono-label": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F7F9FA; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-container { position: relative; height: 300px; width: 100%; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Code Overlay Styles */
+        #codeOverlay {
+            transition: all 0.3s ease-in-out;
+            visibility: hidden;
+            opacity: 0;
+        }
+        #codeOverlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .code-container {
+            max-height: 70vh;
+            overflow-y: auto;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .code-keyword { color: #569cd6; }
+        .code-attr { color: #9cdcfe; }
+        .code-string { color: #ce9178; }
+        .code-tag { color: #569cd6; }
+        .code-comment { color: #6a9955; }
+    </style>
+</head>
+<body class="flex min-h-screen text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[240px] bg-primary flex flex-col shadow-sm z-50 overflow-y-auto">
+<div class="p-6">
+<h1 class="font-headline-sm text-headline-sm font-bold text-surface-lowest">PAUD Mandiri</h1>
+<p class="text-on-primary-container text-[11px] uppercase tracking-wider font-bold mt-1">Sistem SPP</p>
+</div>
+<nav class="flex-1 mt-4">
+<a class="flex items-center gap-3 px-6 py-3 text-surface-container-highest hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-surface-container-highest hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-md text-body-md">Siswa</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-surface-container-highest hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-body-md text-body-md">Kelas</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-surface-container-highest hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-body-md text-body-md">Pembayaran</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 bg-primary-container text-on-primary-container border-l-4 border-secondary-container" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-body-md text-body-md font-bold">Laporan</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-surface-container-highest hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Pengaturan</span>
+</a>
+</nav>
+<div class="p-6 mt-auto">
+<div class="bg-primary-container/50 rounded-lg p-4">
+<p class="text-[10px] text-on-primary-container uppercase font-bold mb-2">Pusat Bantuan</p>
+<p class="text-white text-xs leading-relaxed">Butuh bantuan mengelola laporan keuangan?</p>
+<button class="mt-3 w-full py-2 bg-secondary text-white text-xs font-bold rounded hover:opacity-90 transition-opacity">Hubungi Admin</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[240px] flex-1 flex flex-col min-h-screen">
+<!-- Top Navbar -->
+<header class="flex justify-between items-center h-16 px-gutter bg-surface-lowest border-b border-outline-variant sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<h2 class="font-label-bold text-label-bold text-on-surface-variant">T.A. 2023/2024</h2>
+<div class="h-4 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center text-primary font-bold">
+<span class="material-symbols-outlined text-sm mr-2" data-icon="verified_user">verified_user</span>
+<span class="font-label-bold text-label-bold">ADMIN PANEL</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<!-- New View Code Toggle -->
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors border border-outline-variant px-3 py-1.5 rounded-lg text-[12px] font-bold" id="viewCodeBtn">
+<span class="material-symbols-outlined text-[18px]" data-icon="code">code</span>
+<span>View Code</span>
+</button>
+<div class="h-6 w-[1px] bg-outline-variant hidden md:block"></div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+</button>
+<div class="relative">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+<div class="text-right">
+<p class="font-label-bold text-label-bold text-on-surface">Admin Utama</p>
+<p class="text-[10px] text-on-surface-variant">Bendahara</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="Profile Image" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLuBSIkrrGGO3xQi6JqMEjwOCEq9rCHpLYozmfMpdbaeeJ5RKT01Zjj0IGdVRblDUCs21bt2PZ8XDzu_Pk6Y3vbYGEa1ub2P-75Xt0zp0XOAJXh-Ax6NjGQ9kTQn18vO4NqxOsixli5n_hQqEirceRNlRi1C-fHEj8gfm1HBF-I2Z7pnnlZ01LolygvRvldMyTIoeVkuBaJKthSvYzz5aPjAn8Y60hcyYriQDNN2A6s1Ctfq6jrEqeHvecah"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<section class="p-gutter flex-1 max-w-[1440px] mx-auto w-full">
+<!-- Header & Filter Bar -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<h1 class="font-headline-md text-headline-md text-primary mb-1">Laporan Keuangan &amp; Pembayaran</h1>
+<p class="text-on-surface-variant font-body-md text-body-md">Ringkasan performa finansial akademik PAUD Mandiri.</p>
+</div>
+<div class="flex items-center gap-3 bg-white p-2 rounded-xl shadow-sm border border-outline-variant/30">
+<div class="flex flex-col px-3">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Tahun Ajaran</span>
+<select class="bg-transparent border-none text-body-md font-bold text-primary focus:ring-0 p-0 cursor-pointer">
+<option>2023/2024</option>
+<option>2022/2023</option>
+</select>
+</div>
+<div class="w-[1px] h-8 bg-outline-variant"></div>
+<div class="flex flex-col px-3">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Bulan</span>
+<select class="bg-transparent border-none text-body-md font-bold text-primary focus:ring-0 p-0 cursor-pointer">
+<option>Seluruh Bulan</option>
+<option>Januari</option>
+<option>Februari</option>
+</select>
+</div>
+<button class="flex items-center gap-2 bg-secondary text-white px-5 py-2.5 rounded-lg font-label-bold text-label-bold hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="print">print</span>
+                        Cetak Laporan
+                    </button>
+</div>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-8">
+<!-- KPI 1 -->
+<div class="bg-white p-card_padding rounded-xl border border-outline-variant shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<p class="text-on-surface-variant font-label-bold text-label-bold uppercase tracking-wider mb-2">Total Pendapatan (YTD)</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">Rp 458.2M</h3>
+<div class="flex items-center gap-1 mt-4 text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span class="text-[11px] font-bold">12% dari target</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-white p-card_padding rounded-xl border border-outline-variant shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-4xl text-error" data-icon="pending_actions">pending_actions</span>
+</div>
+<p class="text-on-surface-variant font-label-bold text-label-bold uppercase tracking-wider mb-2">Total Tunggakan</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">Rp 42.5Jt</h3>
+<div class="flex items-center gap-1 mt-4 text-error">
+<span class="material-symbols-outlined text-sm" data-icon="error_outline">error_outline</span>
+<span class="text-[11px] font-bold">145 Siswa Belum Lunas</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-white p-card_padding rounded-xl border border-outline-variant shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-4xl text-secondary" data-icon="task_alt">task_alt</span>
+</div>
+<p class="text-on-surface-variant font-label-bold text-label-bold uppercase tracking-wider mb-2">Persentase Pelunasan</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">91.4%</h3>
+<div class="w-full bg-surface-container mt-4 h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 91.4%"></div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-white p-card_padding rounded-xl border border-outline-variant shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="payments">payments</span>
+</div>
+<p class="text-on-surface-variant font-label-bold text-label-bold uppercase tracking-wider mb-2">Pendapatan Bulan Ini</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">Rp 38.9Jt</h3>
+<div class="flex items-center gap-1 mt-4 text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="event">event</span>
+<span class="text-[11px] font-bold">Bulan: November 2023</span>
+</div>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-12 gap-gutter mb-8">
+<!-- Left: Bar Chart -->
+<div class="col-span-12 lg:col-span-8 bg-white p-card_padding rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline-sm text-headline-sm text-primary">Grafik Pendapatan Bulanan</h4>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-primary rounded-full"></span>
+<span class="text-[11px] font-bold text-on-surface-variant uppercase">Pendapatan</span>
+</div>
+</div>
+</div>
+<div class="chart-container flex items-end justify-between gap-3 pt-6 pb-2">
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-surface-container hover:bg-primary-container/20 transition-colors rounded-t cursor-pointer relative" style="height: 60%">
+<div class="absolute bottom-0 left-0 w-full bg-primary rounded-t" style="height: 85%"></div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Rp 32Jt</div>
+</div>
+<span class="mt-2 text-[10px] font-bold text-on-surface-variant uppercase">Jul</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-surface-container hover:bg-primary-container/20 transition-colors rounded-t cursor-pointer relative" style="height: 75%">
+<div class="absolute bottom-0 left-0 w-full bg-primary rounded-t" style="height: 90%"></div>
+</div>
+<span class="mt-2 text-[10px] font-bold text-on-surface-variant uppercase">Agu</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-surface-container hover:bg-primary-container/20 transition-colors rounded-t cursor-pointer relative" style="height: 65%">
+<div class="absolute bottom-0 left-0 w-full bg-primary rounded-t" style="height: 80%"></div>
+</div>
+<span class="mt-2 text-[10px] font-bold text-on-surface-variant uppercase">Sep</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-surface-container hover:bg-primary-container/20 transition-colors rounded-t cursor-pointer relative" style="height: 90%">
+<div class="absolute bottom-0 left-0 w-full bg-primary rounded-t" style="height: 95%"></div>
+</div>
+<span class="mt-2 text-[10px] font-bold text-on-surface-variant uppercase">Okt</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-surface-container hover:bg-primary-container/20 transition-colors rounded-t cursor-pointer relative" style="height: 55%">
+<div class="absolute bottom-0 left-0 w-full bg-primary rounded-t" style="height: 70%"></div>
+</div>
+<span class="mt-2 text-[10px] font-bold text-on-surface-variant uppercase">Nov</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-surface-container hover:bg-primary-container/20 transition-colors rounded-t cursor-pointer relative" style="height: 45%">
+<div class="absolute bottom-0 left-0 w-full bg-primary rounded-t" style="height: 60%"></div>
+</div>
+<span class="mt-2 text-[10px] font-bold text-on-surface-variant uppercase">Des</span>
+</div>
+<div class="flex-1 flex flex-col items-center group opacity-40">
+<div class="w-full bg-surface-container rounded-t" style="height: 0%"></div>
+<span class="mt-2 text-[10px] font-bold text-on-surface-variant uppercase">Jan</span>
+</div>
+<div class="flex-1 flex flex-col items-center group opacity-40">
+<div class="w-full bg-surface-container rounded-t" style="height: 0%"></div>
+<span class="mt-2 text-[10px] font-bold text-on-surface-variant uppercase">Feb</span>
+</div>
+<div class="flex-1 flex flex-col items-center group opacity-40">
+<div class="w-full bg-surface-container rounded-t" style="height: 0%"></div>
+<span class="mt-2 text-[10px] font-bold text-on-surface-variant uppercase">Mar</span>
+</div>
+<div class="flex-1 flex flex-col items-center group opacity-40">
+<div class="w-full bg-surface-container rounded-t" style="height: 0%"></div>
+<span class="mt-2 text-[10px] font-bold text-on-surface-variant uppercase">Apr</span>
+</div>
+<div class="flex-1 flex flex-col items-center group opacity-40">
+<div class="w-full bg-surface-container rounded-t" style="height: 0%"></div>
+<span class="mt-2 text-[10px] font-bold text-on-surface-variant uppercase">Mei</span>
+</div>
+<div class="flex-1 flex flex-col items-center group opacity-40">
+<div class="w-full bg-surface-container rounded-t" style="height: 0%"></div>
+<span class="mt-2 text-[10px] font-bold text-on-surface-variant uppercase">Jun</span>
+</div>
+</div>
+</div>
+<!-- Right: Donut Chart Distribution -->
+<div class="col-span-12 lg:col-span-4 bg-white p-card_padding rounded-xl border border-outline-variant shadow-sm">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-6">Distribusi per Kelas</h4>
+<div class="relative flex items-center justify-center mb-6">
+<svg class="w-48 h-48 transform -rotate-90">
+<circle cx="96" cy="96" fill="transparent" r="80" stroke="#f1f5f9" stroke-width="20"></circle>
+<circle cx="96" cy="96" fill="transparent" r="80" stroke="#2a3f54" stroke-dasharray="502" stroke-dashoffset="150" stroke-width="20"></circle>
+<circle cx="96" cy="96" fill="transparent" r="80" stroke="#1abb9c" stroke-dasharray="502" stroke-dashoffset="400" stroke-width="20"></circle>
+<circle cx="96" cy="96" fill="transparent" r="80" stroke="#b3c9e3" stroke-dasharray="502" stroke-dashoffset="480" stroke-width="20"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-bold text-primary">100%</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Total Siswa</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-primary rounded-full"></span>
+<span class="text-body-md text-on-surface">TK A (Matahari)</span>
+</div>
+<span class="font-bold text-primary text-body-md">45%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-secondary rounded-full"></span>
+<span class="text-body-md text-on-surface">TK B (Bulan)</span>
+</div>
+<span class="font-bold text-primary text-body-md">40%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-primary-fixed-dim rounded-full"></span>
+<span class="text-body-md text-on-surface">Playgroup (Bintang)</span>
+</div>
+<span class="font-bold text-primary text-body-md">15%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Table Section -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden mb-gutter">
+<div class="p-card_padding border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h4 class="font-headline-sm text-headline-sm text-primary">Laporan Terbaru</h4>
+<button class="text-secondary font-bold text-xs hover:underline">Lihat Semua Laporan</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-high">
+<tr>
+<th class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Tanggal</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Keterangan</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Kategori</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider text-right">Jumlah</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider text-center">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 text-body-md text-on-surface">15 Nov 2023</td>
+<td class="px-6 py-4 font-bold text-primary text-body-md">SPP Bulan November - Ananda Rizky</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant text-[10px] font-bold rounded-full uppercase">Pemasukan</span>
+</td>
+<td class="px-6 py-4 font-bold text-primary text-body-md text-right">Rp 500.000</td>
+<td class="px-6 py-4 text-center">
+<span class="px-3 py-1 bg-secondary text-white text-[10px] font-bold rounded-full uppercase tracking-tight">LUNAS</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 text-body-md text-on-surface">14 Nov 2023</td>
+<td class="px-6 py-4 font-bold text-primary text-body-md">Uang Buku &amp; Seragam - Ananda Sarah</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant text-[10px] font-bold rounded-full uppercase">Lainnya</span>
+</td>
+<td class="px-6 py-4 font-bold text-primary text-body-md text-right">Rp 1.250.000</td>
+<td class="px-6 py-4 text-center">
+<span class="px-3 py-1 bg-secondary text-white text-[10px] font-bold rounded-full uppercase tracking-tight">LUNAS</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 text-body-md text-on-surface">12 Nov 2023</td>
+<td class="px-6 py-4 font-bold text-primary text-body-md">Tagihan SPP - Ananda Budi</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant text-[10px] font-bold rounded-full uppercase">Pemasukan</span>
+</td>
+<td class="px-6 py-4 font-bold text-primary text-body-md text-right">Rp 500.000</td>
+<td class="px-6 py-4 text-center">
+<span class="px-3 py-1 bg-error text-white text-[10px] font-bold rounded-full uppercase tracking-tight">TUNGGAKAN</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 text-body-md text-on-surface">10 Nov 2023</td>
+<td class="px-6 py-4 font-bold text-primary text-body-md">Pendaftaran Siswa Baru - Ananda Dina</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant text-[10px] font-bold rounded-full uppercase">Admisi</span>
+</td>
+<td class="px-6 py-4 font-bold text-primary text-body-md text-right">Rp 2.500.000</td>
+<td class="px-6 py-4 text-center">
+<span class="px-3 py-1 bg-orange-500 text-white text-[10px] font-bold rounded-full uppercase tracking-tight">PENDING</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 text-body-md text-on-surface">08 Nov 2023</td>
+<td class="px-6 py-4 font-bold text-primary text-body-md">SPP Bulan Oktober - Ananda Farel</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant text-[10px] font-bold rounded-full uppercase">Pemasukan</span>
+</td>
+<td class="px-6 py-4 font-bold text-primary text-body-md text-right">Rp 500.000</td>
+<td class="px-6 py-4 text-center">
+<span class="px-3 py-1 bg-secondary text-white text-[10px] font-bold rounded-full uppercase tracking-tight">LUNAS</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="p-gutter text-center border-t border-outline-variant bg-surface-container-low">
+<p class="text-[11px] font-bold text-on-surface-variant uppercase tracking-widest">© 2023 Sistem SPP PAUD Mandiri - Professional Dashboard v2.0</p>
+</footer>
+</main>
+<!-- Code Modal Overlay -->
+<div class="fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-6 backdrop-blur-sm" id="codeOverlay">
+<div class="bg-surface-lowest w-full max-w-5xl rounded-xl shadow-2xl flex flex-col overflow-hidden max-h-[90vh]">
+<div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Struktur Kode Halaman</h3>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors" id="closeCodeBtn">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="p-6 overflow-hidden flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<span class="text-[11px] font-bold text-on-surface-variant uppercase tracking-widest bg-surface-container px-3 py-1 rounded">HTML / Tailwind CSS Structure</span>
+<button class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-xs font-bold hover:opacity-90 transition-opacity" id="copyCodeBtn">
+<span class="material-symbols-outlined text-sm" data-icon="content_copy">content_copy</span>
+                    Salin Kode
+                </button>
+</div>
+<div class="code-container" id="codeBlock">
+<!-- Syntax highlighted code will be injected here via script -->
+</div>
+</div>
+</div>
+</div>
+<!-- FAB for Quick Transaction -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-secondary text-white rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center z-50 group">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+<span class="absolute right-full mr-4 bg-primary text-white text-xs px-3 py-2 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity font-bold">Entry Pembayaran Baru</span>
+</button>
+<script>
+    // Code Overlay Logic
+    const viewCodeBtn = document.getElementById('viewCodeBtn');
+    const closeCodeBtn = document.getElementById('closeCodeBtn');
+    const codeOverlay = document.getElementById('codeOverlay');
+    const codeBlock = document.getElementById('codeBlock');
+    const copyCodeBtn = document.getElementById('copyCodeBtn');
+
+    function highlightHTML(code) {
+        return code
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/("(.*?)")/g, '<span class="code-string">$1</span>')
+            .replace(/(&lt;\/?[a-z1-6]+)/gi, '<span class="code-tag">$1</span>')
+            .replace(/(&gt;)/g, '<span class="code-tag">$1</span>')
+            .replace(/(\s[a-z-]+(?==))/gi, '<span class="code-attr">$1</span>')
+            .replace(/(&lt;!--.*?--&gt;)/g, '<span class="code-comment">$1</span>');
+    }
+
+    viewCodeBtn.addEventListener('click', () => {
+        const rawCode = document.documentElement.outerHTML;
+        // Basic formatting for display
+        const formattedCode = rawCode.substring(0, 5000) + "\n\n... [Sisa kode dipersingkat untuk performa tampilan] ...";
+        codeBlock.innerHTML = `<pre>${highlightHTML(formattedCode)}</pre>`;
+        codeOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    });
+
+    closeCodeBtn.addEventListener('click', () => {
+        codeOverlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    });
+
+    codeOverlay.addEventListener('click', (e) => {
+        if (e.target === codeOverlay) closeCodeBtn.click();
+    });
+
+    copyCodeBtn.addEventListener('click', () => {
+        const fullCode = document.documentElement.outerHTML;
+        navigator.clipboard.writeText(fullCode).then(() => {
+            const originalText = copyCodeBtn.innerHTML;
+            copyCodeBtn.innerHTML = '<span class="material-symbols-outlined text-sm">check</span> Tersalin!';
+            setTimeout(() => { copyCodeBtn.innerHTML = originalText; }, 2000);
+        });
+    });
+
+    // Micro-interactions for table rows
+    document.querySelectorAll('tbody tr').forEach(row => {
+        row.addEventListener('click', () => {
+            row.classList.toggle('bg-surface-container-high');
+        });
+    });
+</script>
+</body></html>
